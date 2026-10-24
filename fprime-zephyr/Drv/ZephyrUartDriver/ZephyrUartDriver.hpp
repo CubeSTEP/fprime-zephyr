@@ -14,7 +14,7 @@
 #include <zephyr/drivers/uart.h>
 #include <zephyr/sys/ring_buffer.h>
 
-#define RING_BUF_SIZE 1024
+#define RING_BUF_SIZE 2048
 
 namespace Zephyr {
 

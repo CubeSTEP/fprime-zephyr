@@ -78,7 +78,7 @@ function(register_fprime_zephyr_deployment)
             -DCMAKE_INSTALL_COMPONENT=fprime-zephyr-binaries
             -DFPRIME_INSTALL_DEST=${FPRIME_INSTALL_DEST}
             -DFPRIME_BUILD_DIR=${CMAKE_BINARY_DIR}
-            -P ${FPRIME_FRAMEWORK_PATH}/cmake/target/fprime_install.cmake
+            -P ${CMAKE_BINARY_DIR}/cmake_install.cmake
     )
     # Integration with fprime-util is now done via special methods that write-out special metadata. Since we've
     # defined a new way of registering deployments, we must also replicate the target integration metadata.
