@@ -69,7 +69,9 @@ function(register_fprime_zephyr_deployment)
     install(
         DIRECTORY ${CMAKE_BINARY_DIR}/zephyr/
         COMPONENT fprime-zephyr-binaries
-        DESTINATION .
+        # The install wrapper uses CMAKE_INSTALL_PREFIX=/; CMake resolves
+        # DESTINATION . to an empty path and fails with no DESTINATION.
+        DESTINATION zephyr/${BUILD_TARGET_NAME}
         FILES_MATCHING PATTERN "zephyr/zephyr.*"
         REGEX "zephyr/[^z]" EXCLUDE
     )
