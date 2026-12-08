@@ -14,7 +14,7 @@
 #include <zephyr/drivers/uart.h>
 #include <zephyr/sys/ring_buffer.h>
 
-#define RING_BUF_SIZE 1024
+#define RING_BUF_SIZE 8192
 
 namespace Zephyr {
 
@@ -23,6 +23,8 @@ namespace Zephyr {
   {
 
     const FwSizeType SERIAL_BUFFER_SIZE = 64;
+    // Upper bound on RX buffers forwarded per schedIn call, so a backlog drains quickly.
+    static constexpr unsigned MAX_RX_BUFFERS_PER_TICK = 32;
 
     public:
 

@@ -74,7 +74,7 @@ namespace Zephyr {
         while (uart_fifo_read(dev, &c, 1) == 1) {
             if (ring_buf_put(ring_buf, &c, 1) != 1) {
                 // TODO: Handle properly.
-                printk("UART buffer overrun\n");
+                // Do not printk from an ISR on the same UART: it corrupts F' frames.
             }
         }
     }
@@ -89,13 +89,13 @@ namespace Zephyr {
             U32 context
         )
     {
-        Fw::Buffer recv_buffer = this->allocate_out(0, SERIAL_BUFFER_SIZE);
-
-        U32 recv_size = ring_buf_get(&this->m_ring_buf, recv_buffer.getData(), recv_buffer.getSize());
-        if (recv_size == 0) {
-            // No data received, deallocate buffer
-            this->deallocate_out(0, recv_buffer);
-        } else {
+        for (unsigned i = 0; i < MAX_RX_BUFFERS_PER_TICK; ++i) {
+            Fw::Buffer recv_buffer = this->allocate_out(0, SERIAL_BUFFER_SIZE);
+            U32 recv_size = ring_buf_get(&this->m_ring_buf, recv_buffer.getData(), recv_buffer.getSize());
+            if (recv_size == 0) {
+                this->deallocate_out(0, recv_buffer);
+                break;
+            }
             recv_buffer.setSize(recv_size);
             recv_out(0, recv_buffer, Drv::ByteStreamStatus::OP_OK);
         }
